@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property occupancy</title>
+<style>
+  :root { color-scheme: light; font: 17px/1.5 system-ui, sans-serif; color: #193b34; background: #f6f7f2; }
+  body { margin: 0; padding: clamp(24px, 7vw, 90px) 20px; }
+  main { max-width: 38rem; margin: auto; background: white; border: 1px solid #cfd9d2; border-radius: 16px; padding: clamp(22px, 5vw, 52px); }
+  h1 { font: 500 clamp(2.2rem, 7vw, 3.4rem)/1.1 Georgia, serif; margin: 0 0 1rem; }
+  label { display: block; font-weight: 600; }
+  select { display: block; margin: .35rem 0 1.2rem; min-width: 12rem; max-width: 100%; font: inherit; padding: .5rem; }
+  #summary { margin: 0; background: #e8f2eb; padding: 1rem; border-radius: 8px; font-weight: 650; }
+</style>
+</head>
+<body>
+<main>
+<h1>Room occupancy</h1>
+<p>Choose a property to see how many rooms are occupied and how many are available. All room data is fictional.</p>
+<label>Property <select id="property"><option>Garden</option><option>Hill</option><option>Empty</option></select></label>
+<p id="summary" aria-live="polite"></p>
+</main>
+<script>
+const rooms = {Garden: [true, true, false], Hill: [false, true], Empty: []};
+const select = document.querySelector('#property');
+function render() {
+    const propertyRooms = rooms[select.value];
+    const occupied = propertyRooms.filter(Boolean).length;
+    const available = propertyRooms.length - occupied;
+    document.querySelector('#summary').textContent = propertyRooms.length
+        ? `${occupied} occupied, ${available} available`
+        : 'No rooms available in this property yet.';
+}
+select.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

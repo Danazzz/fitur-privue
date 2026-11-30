@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Preview"
+  short_description: "Try a working change and understand how it works"
+  default_prompt: "Use $feature-preview to build the first usable part, show me how it works, and let me try it."
