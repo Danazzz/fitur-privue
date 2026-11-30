@@ -63,3 +63,7 @@ The agent uses the project's existing launch process. A local preview requires a
 ## Project information
 
 Read the [skill instructions](skills/feature-preview/SKILL.md), [privacy notice](PRIVACY.md), and [contribution guide](CONTRIBUTING.md). The package follows the [Agent Skills specification](https://agentskills.io/specification).
+
+## License
+
+The skill, documentation, and example are available under the [MIT License](LICENSE).
