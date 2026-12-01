@@ -1,11 +1,19 @@
 ---
 name: feature-preview
-description: Use when a user wants to try a change as it is built, follow a complex feature in plain language, or get a hands-on preview with a repeatable acceptance check.
+description: Preview existing changes on demand, or show a feature as it is built. Use when someone wants to know what changed, where to try it, or how to verify it.
 ---
 
 # Feature Preview
 
 Give the person commissioning the feature an early turn at the controls. Use their language and the names they see in the product. Show what changed, why it matters, and how to tell whether it works.
+
+## Preview existing work by default
+
+A bare invocation or a request to show existing work means **inspect and demonstrate**. Stay in this mode through the checkpoint. Only enter the build workflow below when the user explicitly requests implementation. Preserve source, index, fixtures, and user data during inspection.
+
+1. Honor a named feature, commit, or range first. Otherwise start with `git status --short` and inspect relevant staged, unstaged, and untracked source changes. Ignore unrelated noise and secret files. If the worktree has no user-facing change, inspect a short recent history for the latest demonstrable behavior. Label its commit or working-tree scope. Outside Git, use a named artifact or the current task context. If there is no identifiable target, ask for a feature or reference.
+2. Pick one behavior the user can recognize. Follow its real route, UI label, or CLI entry point. Check prerequisites such as the role and sample input. Use a running local instance when available. If it is offline, give the project's documented launch and replay steps. Avoid seeding, deploying, or triggering real external actions to produce a preview.
+3. Lead with a clickable destination or copyable command, then give one action and its expected result. Say exactly what was observed and what was inferred from source or tests. A redirect to login verifies the gate only. If the rest needs a signed-in session, say so. Finish after the checkpoint.
 
 ## Build a result they can try
 

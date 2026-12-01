@@ -1,6 +1,6 @@
 # Fitur Privue
 
-Fitur Privue packages **`feature-preview`**, an Agent Skill for people who build software with AI and want to understand each change while they can still steer it. Ask for a feature and get the first working interaction, a short explanation in your language, and a check you can repeat yourself.
+Fitur Privue packages **`feature-preview`**, an Agent Skill for people who build software with AI and want to understand each change while they can still steer it. After a coding session, invoke the skill on its own to find one change you can try. When you ask it to build a feature, it shows the first working interaction as development proceeds.
 
 ## Try the example first
 
@@ -31,7 +31,13 @@ For a manual installation, download or clone this repository and copy the entire
 
 Open the target project in a fresh session. In Claude Code, type `/feature-preview`. In Codex CLI, type `$feature-preview` and select the skill. If discovery fails, check the final path for a duplicated folder name. For manual installs, refresh the same folder to update it or remove that copy to uninstall. [Skills CLI](https://github.com/vercel-labs/skills) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [Codex skills](https://developers.openai.com/codex/skills)
 
-## Use it on a real task
+## See what just changed
+
+In the repository you are working on, enter `/feature-preview` in Claude Code or `$feature-preview` in Codex, with no arguments. It inspects the working tree first, including staged and new files. On a clean branch it identifies a recent user-facing change and names the commit. You get a destination, an action, an expected result, and a brief account of what was actually checked. The default workflow leaves application code and data alone.
+
+To narrow the preview, supply a feature name or commit. For example, `/feature-preview Show the new property page as an owner`. An authentication redirect can confirm that login is required. The signed-in screen still needs its own check.
+
+## Build and preview a new feature
 
 ```text
 /feature-preview Add a property filter to the occupancy report. Start with
